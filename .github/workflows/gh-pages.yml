@@ -85,28 +85,3 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
-
-  # madcodelife.com is served by Vercel, which only builds on push. Nudge it for
-  # the triggers that do not involve one, otherwise the running stats there stay
-  # frozen at whatever the last commit produced.
-  #
-  # Skipped silently when VERCEL_DEPLOY_HOOK is absent so this workflow can be
-  # merged before the secret exists.
-  notify-vercel:
-    if: github.event_name != 'push'
-    runs-on: ubuntu-latest
-    steps:
-      - name: Trigger Vercel deploy hook
-        env:
-          DEPLOY_HOOK: ${{ secrets.VERCEL_DEPLOY_HOOK }}
-        run: |
-          if [ -z "$DEPLOY_HOOK" ]; then
-            echo "::warning::VERCEL_DEPLOY_HOOK is not set; madcodelife.com will not be rebuilt."
-            exit 0
-          fi
-          # Log the response so the run is auditable. Vercel answers with the
-          # queued job's id and state and nothing sensitive, which is the only
-          # evidence that a build was really created -- hook-triggered builds
-          # leave no GitHub deployment record to check against afterwards.
-          response=$(curl --fail --silent --show-error --request POST "$DEPLOY_HOOK")
-          echo "Vercel accepted the hook: $response"

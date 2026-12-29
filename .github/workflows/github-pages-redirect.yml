@@ -1,0 +1,42 @@
+name: GitHub Pages redirect
+
+# The site is on Cloudflare Pages (cloudflare-pages.yml). GitHub does not let a
+# user site be turned off, so madcodelife.github.io sends its visitors there.
+# Do not give it a custom domain: that would redirect the project sites under
+# madcodelife.github.io (/kids-games/ and others) too.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - github-pages/**
+      - .github/workflows/github-pages-redirect.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+
+      # Any other path gets the same page, which keeps the path.
+      - run: cp github-pages/index.html github-pages/404.html
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: github-pages
+
+      - id: deployment
+        uses: actions/deploy-pages@v5

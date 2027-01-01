@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <title>2026，一道光</title>
-<meta name="description" content="一间暗房，一扇窗的光。按住，把光从年初拖到年尾。">
+<meta name="description" content="一道光，走过 2026 年。按住往右拖，光会跟着你走。">
 <meta property="og:title" content="2026，一道光"><meta property="og:type" content="website">
-<meta property="og:description" content="一间暗房，一扇窗的光。按住，把光从年初拖到年尾。">
+<meta property="og:description" content="一道光，走过 2026 年。按住往右拖，光会跟着你走。">
 <meta property="og:url" content="https://www.madcodelife.com/2026/"><meta property="og:image" content="https://www.madcodelife.com/2026/cover.jpg">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#050505">
 <link rel="icon" href="/favicon.ico">
@@ -13,90 +13,114 @@
 :root{color-scheme:dark}
 *{box-sizing:border-box}
 html,body{height:100%;margin:0;background:#050505;overflow:hidden;overscroll-behavior:none}
-body{color:#e9e7e2;font:400 22px/1.85 "Year Serif","Songti SC",serif;-webkit-font-smoothing:antialiased}
-canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;opacity:0;transition:opacity 2.4s ease}
+body{color:#e9e7e2;font:400 23px/1.85 "Year Serif","Songti SC",serif;-webkit-font-smoothing:antialiased}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;opacity:0;transition:opacity 1.6s ease}
 canvas.on{opacity:1}canvas.held{cursor:grabbing}
-#say{position:fixed;inset:auto 0 0;padding:0 24px max(74px,calc(env(safe-area-inset-bottom) + 66px));text-align:center;pointer-events:none;text-shadow:0 0 18px #000,0 1px 3px #000}
-#say p{position:absolute;inset:auto 24px max(74px,calc(env(safe-area-inset-bottom) + 66px));margin:0;opacity:0;text-wrap:balance}
+#say{position:fixed;inset:auto 0 0;pointer-events:none;text-align:center;text-shadow:0 0 18px #000,0 0 6px #000,0 1px 2px #000}
+#say p{position:absolute;inset:auto 24px max(82px,calc(env(safe-area-inset-bottom) + 74px));margin:0;opacity:0;visibility:hidden;text-wrap:balance}
 #say span{display:block}
-label{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));width:min(300px,64vw);height:44px;transform:translateX(-50%);opacity:0;transition:opacity 1.6s}
-label.on{opacity:1}
-input{appearance:none;-webkit-appearance:none;width:100%;height:44px;margin:0;background:linear-gradient(#ffffff38,#ffffff38) center/100% 1px no-repeat;cursor:grab;outline:none}
+#bar{position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));width:min(560px,calc(100vw - 32px));transform:translateX(-50%);display:flex;align-items:center;gap:14px;opacity:0;transition:opacity 1.6s}
+#bar.on{opacity:1}
+label{flex:1;height:44px;min-width:0}
+button{flex:none;min-width:64px;height:44px;padding:0 6px;border:0;background:none;color:#c9c6bf;font:inherit;font-size:15px;line-height:1;white-space:nowrap;cursor:pointer;text-shadow:0 0 8px #000,0 0 3px #000}
+button:hover{color:#fff}button:focus-visible{outline:1px solid #fff;outline-offset:-5px}
+input{appearance:none;-webkit-appearance:none;width:100%;height:44px;margin:0;background:linear-gradient(#ffffff42,#ffffff42) center/100% 1px no-repeat;cursor:grab;outline:none}
 input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:44px;border:0;background:linear-gradient(#f4f1ea,#f4f1ea) center/26px 3px no-repeat}
 input::-moz-range-thumb{width:26px;height:44px;border:0;border-radius:0;background:linear-gradient(#f4f1ea,#f4f1ea) center/26px 3px no-repeat}
 input:focus-visible::-webkit-slider-thumb{outline:1px solid #fff;outline-offset:-10px}
 input:focus-visible::-moz-range-thumb{outline:1px solid #fff;outline-offset:-10px}
 #load{position:fixed;inset:0;display:grid;place-content:center;font-size:15px;color:#a9a6a0;transition:opacity .8s;pointer-events:none;text-align:center}
-#hint{position:fixed;inset:46% 0 auto;text-align:center;font-size:17px;pointer-events:none;opacity:0;transition:opacity 1.2s;text-shadow:0 0 16px #000,0 0 4px #000}
-#hint.on{opacity:.92}
+#hint{position:fixed;inset:auto 24px max(82px,calc(env(safe-area-inset-bottom) + 74px));text-align:center;pointer-events:none;opacity:0;transition:opacity .9s;text-shadow:0 0 16px #000,0 0 6px #000,0 0 2px #000}
+#hint.on{opacity:.95}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-@media(max-width:640px){body{font-size:17px;line-height:1.9}}
+@media(max-width:640px){body{font-size:18px;line-height:1.9}#bar{gap:6px}button{min-width:56px}}
 </style></head>
 <body>
-<h1 class="sr">一道光，2026 的一个镜头</h1>
-<canvas id="c" aria-label="黑暗的房间里，一片窗光照过沙子上的小铲子、一块 20 公斤的铸铁杠铃片和一节木头小车厢"></canvas>
+<h1 class="sr">2026，一道光</h1>
+<canvas id="c" role="img" aria-label="一道光依次照过一张信纸、一块号码布、泳池的池底、雨后的夜路、群山、键盘、海面、沙子上的小铲子、揉皱的纸团、杠铃片和一节木头小车厢，最后停在一张新的信纸上"></canvas>
 <div id="say" aria-live="polite"></div>
-<div id="hint">按住，把光拖过去</div>
-<label id="bar"><span class="sr">光的位置</span><input id="t" type="range" min="0" max="1000" value="0"></label>
+<div id="hint">按住往右拖，光会跟着你走</div>
+<div id="bar"><button id="go" type="button">暂停</button><label><span class="sr">光走到哪里</span><input id="t" type="range" min="0" max="1000" value="0"></label><button id="snd" type="button" aria-pressed="false">开声音</button></div>
 <div id="load">正在等光进来</div>
 <script type="module">
 import * as THREE from './three.js';
-const $=i=>document.getElementById(i),cv=$('c'),say=$('say'),bar=$('t'),load=$('load'),hint=$('hint');
+const $=i=>document.getElementById(i),cv=$('c'),say=$('say'),bar=$('t'),load=$('load'),hint=$('hint'),go=$('go'),snd=$('snd');
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=(a,b,x)=>{x=clamp((x-a)/(b-a));return x*x*(3-2*x)};
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=(a,b,x)=>{x=clamp((x-a)/(b-a));return x*x*(3-2*x)},mix=(a,b,k)=>a+(b-a)*k,S=Math.sin,PI=Math.PI;
 
-// what is said, and where the light is when it is said
-const LINES=[
- [-.01,.17,'1 月 13 日，你写了一篇《2026 你好》，','里面有四个愿望。它到今天也没有发出去。'],
- [.27,.47,'10 月 24 日，计划是看海，挖沙。','那一整天，你没有给我发过一条消息。'],
- [.55,.75,'今年只跑了 741 公里。','11 月，你在镜头前深蹲、硬拉、卧推。'],
- [.86,1.2,'12 月 25 日，早上 8:37。','“这其实是给我儿子做。”']];
-// on a phone the light reaches the spade later
-const WHEN={wide:LINES.map(l=>l.slice(0,2)),tall:[[-.01,.24],[.43,.59],[.67,.81],[.89,1.2]]};
-const ps=LINES.map(l=>{const p=document.createElement('p');for(const s of l.slice(2)){const e=document.createElement('span');e.textContent=s;p.append(e)}say.append(p);return p});
+// ---- the places: camera of each set of photographs, and how the window's light travels there (kept in step with render/*.py)
+const CAMS={"room":{"wide":{"n":80,"lens":60.0,"m":[0.9992899,0.0021875,-0.0376146,-0.05,-0.0376781,0.058016,-0.9976044,-1.1,0.0,0.9983132,0.0580573,0.175,0.0,0.0,0.0,1.0]},"tall":{"n":64,"lens":62.0,"m":[0.9995548,0.001445,-0.0298025,-0.04,-0.0298375,0.0484074,-0.9983819,-1.22,0.0,0.9988266,0.048429,0.215,0.0,0.0,0.0,1.0]}},"paper":{"wide":{"n":60,"lens":46.0,"m":[0.9994673,-0.0233027,0.0228488,0.01,0.0326357,0.713646,-0.6997459,-0.262,-0.0,0.7001188,0.7140263,0.25,0.0,0.0,0.0,1.0]},"tall":{"n":60,"lens":50.0,"m":[1.0,0.0,0.0,-0.004,0.0,0.7840459,-0.6207029,-0.378,0.0,0.6207029,0.7840459,0.432,0.0,0.0,0.0,1.0]}},"bib":{"wide":{"n":48,"lens":50.0,"m":[0.9725115,0.1147222,-0.2026332,-0.1,-0.2328549,0.4791338,-0.8462916,-0.44,-0.0,0.8702124,0.4926767,0.25,0.0,0.0,0.0,1.0]},"tall":{"n":48,"lens":50.0,"m":[0.9964965,0.0610415,-0.0571723,-0.047,-0.0836345,0.7273025,-0.6812022,-0.6,-0.0,0.6835971,0.7298595,0.6,0.0,0.0,0.0,1.0]}},"pool":{"wide":{"n":44,"lens":27.0,"m":[0.9914457,-0.0039295,0.1304603,0.42,0.1305194,0.0298487,-0.9909964,-0.95,0.0,0.9995467,0.0301062,0.62,0.0,0.0,0.0,1.0]},"tall":{"n":44,"lens":30.0,"m":[0.996968,0.0,0.0778122,0.3,0.0778122,-0.0,-0.996968,-1.1,0.0,1.0,-0.0,0.72,0.0,0.0,0.0,1.0]}},"road":{"wide":{"n":30,"lens":30.0,"m":[0.9978175,-0.0025658,-0.0659822,-0.35,-0.066032,-0.0387715,-0.9970639,-1.6,0.0,0.9992448,-0.0388563,0.52,0.0,0.0,0.0,1.0]},"tall":{"n":30,"lens":33.0,"m":[0.998716,-0.0048537,-0.0504264,0.35,-0.0506595,-0.095687,-0.9941216,-1.8,0.0,0.9953997,-0.09581,0.62,0.0,0.0,0.0,1.0]}},"mount":{"wide":{"n":44,"lens":42.0,"m":[1.0,0.0,0.0,0.0,0.0,0.1088726,-0.9940557,1.0,0.0,0.9940557,0.1088726,5.5999999,0.0,0.0,0.0,1.0]},"tall":{"n":44,"lens":42.0,"m":[1.0,0.0,0.0,0.0,0.0,0.0806884,-0.9967394,1.0,0.0,0.9967394,0.0806884,5.5999999,0.0,0.0,0.0,1.0]}},"keys":{"wide":{"n":40,"lens":50.0,"m":[0.9709975,0.1315223,-0.1996643,-0.055,-0.2390898,0.5341414,-0.8108816,-0.205,-0.0,0.8351017,0.5500956,0.135,0.0,0.0,0.0,1.0]},"tall":{"n":40,"lens":54.0,"m":[0.985364,0.1164528,-0.1244856,-0.045,-0.1704638,0.6731539,-0.7195873,-0.235,-0.0,0.7302756,0.6831526,0.225,0.0,0.0,0.0,1.0]}},"sea":{"wide":{"n":48,"lens":36.0,"m":[1.0,0.0,0.0,0.0,0.0,0.0499375,-0.9987524,-1.0,0.0,0.9987524,0.0499375,3.0999999,0.0,0.0,0.0,1.0]},"tall":{"n":48,"lens":40.0,"m":[1.0,0.0,0.0,0.0,0.0,-0.0193512,-0.9998127,-1.0,0.0,0.9998127,-0.0193512,3.4000001,0.0,0.0,0.0,1.0]}},"ball":{"wide":{"n":56,"lens":44.0,"m":[0.999208,0.0201134,-0.0343338,-0.03,-0.0397915,0.5050699,-0.8621607,-0.43,0.0,0.862844,0.5054702,0.265,0.0,0.0,0.0,1.0]},"tall":{"n":56,"lens":50.0,"m":[0.9998377,0.0119221,-0.0135058,-0.01,-0.0180151,0.6616771,-0.7495725,-0.525,-0.0,0.7496941,0.6617845,0.49,0.0,0.0,0.0,1.0]}},"paper27":{"wide":{"n":44,"lens":46.0,"m":[0.9994673,-0.0233027,0.0228488,0.01,0.0326357,0.713646,-0.6997459,-0.262,-0.0,0.7001188,0.7140263,0.25,0.0,0.0,0.0,1.0]},"tall":{"n":44,"lens":50.0,"m":[1.0,0.0,0.0,-0.004,0.0,0.7840459,-0.6207029,-0.378,0.0,0.6207029,0.7840459,0.432,0.0,0.0,0.0,1.0]}}};
+const PLACE={
+ room:{keep:1,beam:{p:[.013,.198,.283],a:t=>[-56+t*86,26+10*S(PI*t)],c:{wide:t=>[-.74+1.10*t,.17,.135],tall:t=>[-.56+.80*t,.17,.135]},size:1,wall:.30,k:.040},focus:{wide:[.205,.035],tall:[.118,-.03]},pan:[.12,.92]},
+ paper:{ex:1,beam:{p:[.005,.067,.087],a:t=>[-58+80*t,27+11*S(PI*t)],c:t=>[-.265+.485*t,.012,0],size:.30,k:.10},focus:[-.02,.02],pan:[.25,.85]},
+ paper27:{ex:1,beam:{p:[-1,.37,.40],a:t=>[-48+26*t,24+14*t],c:t=>[-.74+.71*t,.02,0],size:.30,k:.035},focus:[-.02,.02],pan:[2,3,.42]},
+ bib:{ex:1.1,beam:{p:[-1,.17,1],a:t=>[-66+62*t,20+12*S(PI*t)],c:t=>[-.40+.80*t,0,0],size:.34,k:.05},focus:[-.02,-.02],pan:[2,3,.45]},
+ pool:{ex:1.5,live:2},road:{ex:1.55,live:3},mount:{ex:1.25,live:4,foot:.8},keys:{ex:1,live:5},sea:{ex:1.05,live:1,foot:.9,line:{wide:.583,tall:.478}},ball:{ex:1,pan:[.45,.9]}};
 
-// the two sets of photographs: the camera's matrix, and how the light travels (kept in step with render/scene.py)
-const SETS={
- wide:{n:80,w:1920,h:1080,cx:t=>-.74+1.10*t,lens:60,m:[0.9992899, 0.0021875, -0.0376146, -0.05, -0.0376781, 0.058016, -0.9976044, -1.1, 0.0, 0.9983132, 0.0580573, 0.175, 0.0, 0.0, 0.0, 1.0],focus:[.205,.035]},
- tall:{n:64,w:810,h:1440,cx:t=>-.56+.80*t,lens:62,m:[0.9995548, 0.001445, -0.0298025, -0.04, -0.0298375, 0.0484074, -0.9983819, -1.22, 0.0, 0.9988266, 0.048429, 0.215, 0.0, 0.0, 0.0, 1.0],focus:[.118,-.03]}};
-const pick=()=>innerWidth/innerHeight<.8?'tall':'wide';
-let name=pick(),S=SETS[name];
+// ---- the film: place, part of its light's path, seconds, what is said (from, to, lines), what is heard
+const SHOTS=[
+ {at:'paper',t:[0,1],s:18,say:[[.29,.60,'1 月 13 日，你写了一篇《2026 你好》，','里面有四个愿望。'],[.68,.95,'它到今天也没有发出去。']],amb:{room:.8},ev:'clock'},
+ {at:'bib',t:[0,1],s:13,say:[[.08,.47,'3 月 15 日，仁寿半程马拉松。'],[.56,.94,'这一年，你只比了这一场。']],amb:{leaves:1,room:.3}},
+ {at:'pool',t:[0,1],s:11,say:[[.12,.50,'6 月 6 日，你游了 1 公里。'],[.57,.93,'傍晚，又跑了 4 公里。']],amb:{water:1},ev:'bubble'},
+ {at:'road',t:[0,1],s:16,say:[[.07,.43,'7 月 4 日，夜里 11:10，','你出门跑了 10 公里。'],[.56,.94,'9 月 22 日，7 公里。','那是这一年最后一次跑步。']],amb:{crickets:1,room:.3},ev:'steps'},
+ {at:'mount',t:[0,1],s:10,say:[[.14,.88,'9 月 27 日，你去爬山，','走了 2 小时 16 分。']],amb:{wind:1}},
+ {at:'keys',t:[.06,.94],s:11,say:[[.14,.88,'10 月 21 到 23 日，你人在路上，','代码没有停。']],amb:{room:.7},ev:'type'},
+ {at:'sea',t:[.02,.98],s:11,say:[[.14,.88,'10 月 24 日，','计划是去海边挖沙。']],amb:{sea:1}},
+ {at:'room',t:{wide:[.17,.50],tall:[.28,.62]},s:11,say:[[.20,.90,'那一整天，','你没有给我发过一条消息。']],amb:{sea:.16,room:.4}},
+ {at:'ball',t:[0,1],s:16,say:[[.10,.50,'11 月 16 日，Jot 的 logo，','“不够可爱，不够灵动。”'],[.64,.95,'十天后，第一个版本发布了。']],amb:{room:.8},ev:'crumple'},
+ {at:'keys',t:[.10,.90],s:12,ex:1.25,say:[[.10,.46,'1 月，你给我发了 206 条消息。'],[.53,.92,'11 月，大约 5500 条。']],amb:{room:.7},ev:'type2'},
+ {at:'room',t:{wide:[.42,.78],tall:[.52,.84]},s:12,open:1,say:[[.12,.48,'这一年，你只跑了 741 公里。'],[.55,.93,'11 月，你在镜头前','深蹲、硬拉、卧推。']],amb:{room:1},ev:'iron'},
+ {at:'room',t:{wide:[.78,1],tall:[.84,1]},s:12,join:1,say:[[.14,.46,'12 月 25 日，早上 8:37。'],[.52,.93,'“这其实是给我儿子做。”']],amb:{room:1},ev:'wheels'},
+ {at:'paper27',t:[0,1],s:11,last:1,say:[],amb:{room:.8},ev:'clock'}];
+let T=0;for(const s of SHOTS){s.a=T;T+=s.s;s.b=T;s.p=s.say.map(l=>{const p=document.createElement('p');for(const x of l.slice(2)){const e=document.createElement('span');e.textContent=x;p.append(e)}say.append(p);return p})}
+const pick=()=>innerWidth/innerHeight<.8?'tall':'wide';let set=pick();
+const shotAt=p=>{for(const s of SHOTS)if(p<s.b)return s;return SHOTS.at(-1)};
+const span=s=>s.t[set]||s.t,path=(s,u)=>{const[a,b]=span(s);return mix(a,b,u)};
 
 const gl=new THREE.WebGLRenderer({canvas:cv,antialias:false,powerPreference:'high-performance'});
 gl.outputColorSpace=THREE.LinearSRGBColorSpace;
-const scene=new THREE.Scene(),flat=new THREE.OrthographicCamera(-1,1,1,-1,0,1);
-const U={A:{value:null},B:{value:null},k:{value:0},cover:{value:new THREE.Vector4(1,1,0,0)},res:{value:new THREE.Vector2},time:{value:0},
- cam:{value:new THREE.Matrix4},fov:{value:new THREE.Vector2},D:{value:new THREE.Vector3},X:{value:new THREE.Vector3},Y:{value:new THREE.Vector3},C:{value:new THREE.Vector3},sun:{value:1},foot:{value:0}};
-const GOBO=`uniform vec3 D,X,Y,C;
-float pane(vec3 p,float s){vec3 r=p-C;vec2 q=abs(vec2(dot(r,X),dot(r,Y)));
- vec2 a=smoothstep(vec2(.013-s),vec2(.013+s),q)*(1.-smoothstep(vec2(.198,.283)-s,vec2(.198,.283)+s,q));return a.x*a.y;}`;
+const scene=new THREE.Scene(),flat=new THREE.OrthographicCamera(-1,1,1,-1,0,1),V3=()=>({value:new THREE.Vector3}),F=(v=0)=>({value:v});
+const U={A:F(null),B:F(null),k:F(),cover:{value:new THREE.Vector4(1,1,0,0)},res:{value:new THREE.Vector2},time:F(),cam:{value:new THREE.Matrix4},fov:{value:new THREE.Vector2},
+ D:V3(),X:V3(),Y:V3(),C:V3(),P:V3(),sun:F(1),foot:F(.7),ex:F(1),beam:F(),size:F(1),wall:F(99),keep:F(),full:F(),live:F(),line:F(.5)};
+const GOBO=`uniform vec3 D,X,Y,C,P;uniform float size;
+float pane(vec3 p,float s){s*=size;vec3 r=p-C;vec2 q=abs(vec2(dot(r,X),dot(r,Y)));
+ vec2 a=(1.-smoothstep(P.yz-s,P.yz+s,q))*(P.x<0.?vec2(1.):smoothstep(vec2(P.x-s),vec2(P.x+s),q));return a.x*a.y;}`;
 const quad=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial({uniforms:U,depthTest:false,depthWrite:false,
  vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=vec4(position.xy,0.,1.);}',
- fragmentShader:`precision highp float;varying vec2 v;uniform sampler2D A,B;uniform float k,time,sun,foot;uniform vec4 cover;uniform vec2 res,fov;uniform mat4 cam;${GOBO}
+ fragmentShader:`precision highp float;varying vec2 v;uniform sampler2D A,B;uniform float k,time,sun,foot,ex,beam,wall,keep,full,live,line;uniform vec4 cover;uniform vec2 res,fov;uniform mat4 cam;${GOBO}
  float h1(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
  float n3(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);vec2 o=vec2(37.,17.);
   #define H(e,g,h) h1(i.xy+vec2(g,h)+o*(i.z+e))
   return mix(mix(mix(H(0.,0.,0.),H(0.,1.,0.),f.x),mix(H(0.,0.,1.),H(0.,1.,1.),f.x),f.y),mix(mix(H(1.,0.,0.),H(1.,1.,0.),f.x),mix(H(1.,0.,1.),H(1.,1.,1.),f.x),f.y),f.z);}
  vec3 pic(vec2 u){vec3 a=texture2D(A,u).rgb,b=texture2D(B,u).rgb;return mix(a*a,b*b,k);}
  void main(){
-  vec2 u=v*cover.xy+cover.zw;vec3 c=pic(u);
-  float l=dot(c,vec3(.30,.59,.11));float ch=max(c.r,max(c.g,c.b))-min(c.r,min(c.g,c.b));float keep=smoothstep(.16,.42,ch/(l+.03));
+  vec2 u=v*cover.xy+cover.zw,w0=u;float asp=res.x/res.y*cover.y/cover.x;const vec3 L=vec3(.30,.59,.11);
+  // the photographs are still; water, fog and air are not
+  float low=0.;
+  if(live>.5&&live<1.5){low=line-u.y;if(low>0.){float d=low/line;vec3 q=vec3(u.x*asp*(30.-22.*d),low*(210.-165.*d)/(.25+d),time*.55);u+=vec2(n3(q)-.5,n3(q+9.)-.5)*vec2(.010,.006)*smoothstep(0.,.5,d);}}
+  else if(live>1.5&&live<2.5){vec2 q=vec2(u.x*asp,u.y)*5.;u+=(vec2(n3(vec3(q,time*.35)),n3(vec3(q+40.,time*.35)))-.5)*.011;}
+  vec3 c=pic(u);
+  if(live>.5&&live<1.5&&low>0.){float d=low/line;c*=.72+.62*n3(vec3(u.x*asp*(70.-46.*d),low*(420.-300.*d)/(.3+d),time*1.5));}
+  else if(live>1.5&&live<2.5)c*=.80+.42*n3(vec3(u.x*asp*3.+time*.10,u.y*1.6,time*.45));
+  else if(live>2.5&&live<3.5)c*=.74+.54*n3(vec3(u.x*asp*3.2-time*.10,u.y*4.5,time*.10));
+  else if(live>3.5&&live<4.5)c*=.80+.42*n3(vec3(u.x*asp*2.-time*.035,u.y*5.,time*.03));
+  float l=dot(c,L),ch=max(c.r,max(c.g,c.b))-min(c.r,min(c.g,c.b)),kid=smoothstep(.16,.42,ch/(l+.03))*keep;
   // light that has bled in the film
-  vec3 g=vec3(0.);for(int i=0;i<10;i++){float a=float(i)*2.4,r=.004+.0022*float(i);vec3 q=pic(u+vec2(cos(a),sin(a)*res.x/res.y*cover.y/cover.x)*r);g+=vec3(max(dot(q,vec3(.30,.59,.11))-.16,0.));}
+  vec3 g=vec3(0.);float ja=h1(gl_FragCoord.xy+floor(time*24.)*7.3),jr=h1(gl_FragCoord.yx+floor(time*24.)*3.1);for(int i=0;i<10;i++){float a=float(i)*2.4+ja*6.283,r=.002+.0024*(float(i)+jr);vec3 q=pic(u+vec2(cos(a),sin(a)*asp)*r);g+=vec3(max(dot(q,L)-.16,0.));}
   c+=g*.030;
   // the air in the beam
-  vec3 ro=cam[3].xyz,rd=normalize((cam*vec4((u*2.-1.)*fov,-1.,0.)).xyz);
-  float far=rd.z<0.?-ro.z/rd.z:9.;float wall=(.30-ro.y)/rd.y;far=min(far,wall);
-  float j=h1(gl_FragCoord.xy+fract(time)*91.),b=0.,st=(far-.35)/18.;
-  for(int i=0;i<18;i++){vec3 p=ro+rd*(.35+st*(float(i)+j));float s=pane(p,.02);if(s>.001)b+=s*(.35+1.3*n3(p*vec3(6.,6.,9.)+vec3(time*.05,-time*.03,-time*.04)))*st;}
-  c+=vec3(1.,.985,.95)*b*.040*sun;
-  c*=sun;
-  // print: silver tones; only what belongs to the child keeps its colour
-  l=dot(c,vec3(.30,.59,.11));c=mix(vec3(l),mix(vec3(l),c,.66)*vec3(.90),keep);
+  if(beam>0.){vec3 ro=cam[3].xyz,rd=normalize((cam*vec4((w0*2.-1.)*fov,-1.,0.)).xyz);
+   float far=rd.z<0.?-ro.z/rd.z:9.*size;if(wall<50.)far=min(far,(wall-ro.y)/rd.y);
+   float n0=.35*size,j=h1(gl_FragCoord.xy+fract(time)*91.),b=0.,st=(far-n0)/18.;
+   for(int i=0;i<18;i++){vec3 p=ro+rd*(n0+st*(float(i)+j));float s=pane(p,.02);if(s>.001)b+=s*(.35+1.3*n3(p/size*vec3(6.,6.,9.)+vec3(time*.05,-time*.03,-time*.04)))*st;}
+   c+=vec3(1.,.985,.95)*b*beam;}
+  c*=sun*ex;
+  // print: silver tones; what belongs to the child keeps its colour, and the last morning gets all of it back
+  l=dot(c,L);c=mix(mix(vec3(l),mix(vec3(l),c,.66)*vec3(.90),kid),mix(vec3(l),c,1.05),full);
   c*=1.32;c=c*(1.+c*.35)/(1.+c*.95);c=pow(max(c,0.),vec3(.5));
   c=mix(c,c*c*(3.-2.*c),.85);
   c*=mix(vec3(.97,.99,1.03),vec3(1.012,1.,.975),smoothstep(.05,.7,l*2.));
-  vec2 q=v-.5;c*=1.-dot(q,q)*.75;c*=1.-foot*smoothstep(.34,.0,v.y)*.62;
+  vec2 q=v-.5;c*=1.-dot(q,q)*.75;c*=1.-foot*smoothstep(.36,.02,v.y);
   float gr=h1(floor(gl_FragCoord.xy/1.0)+floor(time*24.)*17.3)+h1(floor(gl_FragCoord.xy/1.7)+floor(time*24.)*9.1)-1.;
   c+=gr*.050*(1.-.55*dot(c,vec3(.333)))*smoothstep(-.02,.16,c.g+.03);
   gl_FragColor=vec4(c+.006,1.);}`}));
@@ -106,68 +130,126 @@ quad.frustumCulled=false;scene.add(quad);
 const N=innerWidth<700?300:620,pos=new Float32Array(N*3),rnd=new Float32Array(N*2);
 for(let i=0;i<N;i++){pos.set([Math.random()*1.1-.55,Math.random()*.85-.62,Math.random()*.55],i*3);rnd.set([Math.random(),Math.random()],i*2)}
 const geo=new THREE.BufferGeometry;geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.setAttribute('r',new THREE.BufferAttribute(rnd,2));
-const DU={...U,view:{value:new THREE.Matrix4},px:{value:1},fo:{value:1}};
+const DU={...U,view:{value:new THREE.Matrix4},px:F(1),fo:F(1)};
 const dust=new THREE.Points(geo,new THREE.ShaderMaterial({uniforms:DU,transparent:true,depthTest:false,depthWrite:false,blending:THREE.AdditiveBlending,
  vertexShader:`attribute vec2 r;uniform mat4 view;uniform vec2 fov;uniform vec4 cover;uniform float time,px,fo,sun;varying float a;${GOBO}
  void main(){vec3 p=position;float s=time*(.004+.006*r.x);p+=vec3(sin(time*.13+r.x*40.)*.022+s*.5,cos(time*.11+r.y*40.)*.02,sin(time*.09+r.y*70.)*.025-s*.35);
-  p=vec3(mod(p.x+.55,1.1)-.55,p.y,mod(p.z,.55));
+  p=vec3(mod(p.x+.55,1.1)-.55,p.y,mod(p.z,.55))*size;
   vec4 q=view*vec4(p,1.);vec2 n=q.xy/(-q.z*fov);vec2 u=n*.5+.5;vec2 w=(u-cover.zw)/cover.xy;gl_Position=vec4(w*2.-1.,0.,1.);
-  float coc=abs(-q.z-fo)/(-q.z)*.035;float d=(.0011+.0011*r.y)/(-q.z)+coc*.32;gl_PointSize=clamp(d*px,1.2,60.);
-  a=pane(p,.012)*sun*clamp(.0000052/(d*d),.0,.34)*(.35+.65*r.x)*(.7+.3*sin(time*(1.+r.y*2.)+r.x*30.));if(a<.004)gl_Position=vec4(9.);}`,
+  float z=-q.z/size,coc=abs(z-fo/size)/z*.035;float d=(.0011+.0011*r.y)/z+coc*.32;gl_PointSize=clamp(d*px,1.2,60.);
+  a=pane(p,.012)*sun*clamp(.0000052/(d*d),.0,.34)*(.35+.65*r.x)*(.7+.3*sin(time*(1.+r.y*2.)+r.x*30.));if(a<.004||z<.1)gl_Position=vec4(9.);}`,
  fragmentShader:'varying float a;void main(){float d=length(gl_PointCoord-.5);gl_FragColor=vec4(vec3(1.,.97,.92)*a*smoothstep(.5,.12,d),1.);}'}));
 dust.frustumCulled=false;scene.add(dust);
 
-// ---- photographs: all fetched first, a few decoded at a time around the light
-let blobs=[],bank=new Map,busy=0,gen=0;
-async function open(n){const g=++gen;name=n;S=SETS[n];for(const e of bank.values())e.tex?.dispose();bank=new Map;blobs=[];let done=0;
- const got=new Array(S.n);let i=0;
- const one=async()=>{while(i<S.n&&g===gen){const q=i++;for(let a=0;;a++)try{const r=await fetch(`f/${n}-${String(q).padStart(2,'0')}.webp`);if(!r.ok)throw r.status;got[q]=await r.blob();break}catch(e){if(a>3)throw e;await new Promise(r=>setTimeout(r,400*2**a))}
-  done++;if(g===gen&&!ready)load.textContent=`正在等光进来 ${Math.round(done/S.n*100)}%`}};
- await Promise.all(Array.from({length:8},one));if(g!==gen)return false;blobs=got;
- const M=new THREE.Matrix4().set(...S.m);U.cam.value.copy(M);DU.view.value.copy(M).invert();
- const a=18/S.lens;U.fov.value.set(n==='wide'?a:a*S.w/S.h,n==='wide'?a*S.h/S.w:a);
- DU.fo.value=Math.hypot(S.focus[0]-S.m[3],S.focus[1]-S.m[7],.03-S.m[11]);return true}
-function want(i){i=clamp(i,0,S.n-1);let e=bank.get(i);if(e){e.at=performance.now();return e}if(busy>3||!blobs[i])return null;
- e={at:performance.now()};bank.set(i,e);busy++;const g=gen;
- createImageBitmap(blobs[i],{imageOrientation:'flipY',colorSpaceConversion:'none'}).then(b=>{busy--;if(g!==gen)return b.close();const x=new THREE.Texture(b);x.flipY=false;x.generateMipmaps=false;x.minFilter=x.magFilter=THREE.LinearFilter;x.colorSpace=THREE.NoColorSpace;x.needsUpdate=true;x.onUpdate=()=>{b.close();x.onUpdate=null};gl.initTexture(x);e.tex=x},()=>{busy--;bank.delete(i)});
- if(bank.size>18){let o=null;for(const[k,v]of bank)if(v.tex&&v.tex!==U.A.value&&v.tex!==U.B.value&&(!o||v.at<o[1].at))o=[k,v];if(o){o[1].tex.dispose();bank.delete(o[0])}}
+// ---- photographs: fetched in the order the film needs them, every fourth one first, so that it can start early
+let blobs={},bank=new Map,busy=0,gen=0,P=0;
+const cam=at=>CAMS[at][set];
+function nextJob(){const now=SHOTS.indexOf(shotAt(P));for(let k=0;k<SHOTS.length;k++){const at=SHOTS[(now+k)%SHOTS.length].at,b=blobs[at];if(b.left)for(const st of[4,2,1])for(let i=0;i<b.length;i+=st)if(b[i]===undefined)return[at,i];if(b.left&&b[b.length-1]===undefined)return[at,b.length-1]}return null}
+const have=(at,st)=>{const b=blobs[at];for(let i=0;i<b.length;i+=st)if(!b[i])return false;return true};
+async function open(){const g=++gen;set=pick();for(const e of bank.values())e.tex?.dispose();bank=new Map;blobs={};U.A.value=U.B.value=null;
+ for(const at in PLACE){blobs[at]=new Array(cam(at).n).fill(undefined);blobs[at].left=blobs[at].length}
+ let bad=0;const run=async()=>{for(let j;g===gen&&(j=nextJob());){const[at,i]=j,b=blobs[at];b[i]=null;
+  try{const r=await fetch(`f/${at}-${set}-${String(i).padStart(2,'0')}.webp`);if(!r.ok)throw r.status;const x=await r.blob();if(g!==gen)return;b[i]=x;b.left--;bad=0}
+  catch(e){if(g!==gen)return;b[i]=undefined;if(++bad>24&&!ready){load.textContent='照片没有取回来，请刷新再试';return}await new Promise(r=>setTimeout(r,Math.min(8000,300*2**Math.min(bad,5))))}}};
+ for(let i=0;i<8;i++)run()}
+function decode(at,i){const key=at+':'+i;let e=bank.get(key);if(e){e.at=performance.now();return e}const blob=blobs[at]?.[i];if(busy>3||!blob)return null;
+ e={at:performance.now()};bank.set(key,e);busy++;const g=gen;
+ createImageBitmap(blob,{imageOrientation:'flipY',colorSpaceConversion:'none'}).then(b=>{busy--;if(g!==gen)return b.close();const x=new THREE.Texture(b);x.flipY=false;x.generateMipmaps=false;x.minFilter=x.magFilter=THREE.LinearFilter;x.colorSpace=THREE.NoColorSpace;x.needsUpdate=true;x.onUpdate=()=>{b.close();x.onUpdate=null};gl.initTexture(x);e.tex=x},()=>{busy--;bank.delete(key)});
+ if(bank.size>22){let o=null;for(const[k,v]of bank)if(v.tex&&v.tex!==U.A.value&&v.tex!==U.B.value&&(!o||v.at<o[1].at))o=[k,v];if(o){o[1].tex.dispose();bank.delete(o[0])}}
  return e}
-function near(i){let b=null,d=1e9;for(const[k,v]of bank)if(v.tex&&Math.abs(k-i)<d){d=Math.abs(k-i);b=v.tex}return b}
+// the two photographs around light position x that have arrived
+function pair(at,x){const b=blobs[at],n=b.length;let i=Math.min(n-2,Math.floor(x)),a=i,c=i+1;while(a>=0&&!b[a])a--;while(c<n&&!b[c])c++;return a<0?c<n?[c,c]:null:c>=n?[a,a]:[a,c]}
 
-// ---- the one thing you can do
-let ready=false,goal=0,t=0,vel=0,held=false,px=0,touched=false,born=0,clock=0,last=0;
-const set=x=>{goal=clamp(x)};
+// ---- sound, made here: no recordings
+const sound=(()=>{let ac=null,out,amb={},on=false,white,acc=0,lastU=0,lastS=null;
+ const src=(b,rate=1)=>{const s=ac.createBufferSource();s.buffer=b;s.loop=true;s.playbackRate.value=rate;s.start(0,Math.random()*3);return s};
+ const fil=(type,f,q=.7)=>{const x=ac.createBiquadFilter();x.type=type;x.frequency.value=f;x.Q.value=q;return x};
+ const gain=v=>{const g=ac.createGain();g.gain.value=v;return g};
+ const chain=(...n)=>{for(let i=1;i<n.length;i++)n[i-1].connect(n[i]);return n.at(-1)};
+ const lfo=(param,f,d)=>{const o=ac.createOscillator();o.frequency.value=f;const g=gain(d);o.connect(g);g.connect(param);o.start()};
+ function build(){ac=new(self.AudioContext||self.webkitAudioContext);out=gain(0);const cp=ac.createDynamicsCompressor();cp.threshold.value=-20;cp.ratio.value=5;chain(out,cp,ac.destination);
+  const len=ac.sampleRate*6,mk=f=>{const b=ac.createBuffer(1,len,ac.sampleRate),d=b.getChannelData(0);f(d);const x=Math.floor(ac.sampleRate*.05);for(let i=0;i<x;i++){const k=i/x;d[i]=d[i]*Math.sqrt(k)+d[len-x+i]*Math.sqrt(1-k)}return b};
+  white=mk(d=>{for(let i=0;i<len;i++)d[i]=Math.random()*2-1});const brown=mk(d=>{let y=0;for(let i=0;i<len;i++){y=(y+.02*(Math.random()*2-1))/1.02;d[i]=y*3.5}});
+  const bus=n=>{const g=gain(0);g.connect(out);amb[n]=g;return g};
+  chain(src(brown),fil('lowpass',190),gain(.11),bus('room'));
+  {const g=gain(.042);lfo(g.gain,.13,.022);lfo(g.gain,.37,.014);chain(src(white),fil('bandpass',3600,.6),g,bus('leaves'))}
+  {const g=gain(.26),f=fil('lowpass',340,1.1);lfo(f.frequency,.17,120);lfo(g.gain,.23,.09);chain(src(brown,.8),f,g,bus('water'))}
+  {const b=bus('crickets');for(const[f,r,v]of[[4250,17,.0060],[4620,21,.0042],[3900,14.5,.0034]]){const o=ac.createOscillator();o.frequency.value=f;const a=gain(0),w=gain(v);const m=ac.createOscillator();m.type='square';m.frequency.value=r;const mg=gain(.5);m.connect(mg);mg.connect(a.gain);const sl=gain(.6);lfo(sl.gain,.31+r*.01,.4);chain(o,a,sl,w,b);o.start();m.start()}}
+  {const g=gain(.20),f=fil('bandpass',420,.8);lfo(f.frequency,.09,170);lfo(f.frequency,.21,80);lfo(g.gain,.12,.10);chain(src(white),f,g,bus('wind'))}
+  {const b=bus('sea'),f=fil('lowpass',520,.5),g=gain(.17);lfo(f.frequency,.11,300);lfo(g.gain,.11,.125);chain(src(white),f,g,b);const h=fil('highpass',2200),k=gain(.016);lfo(k.gain,.11,.015);chain(src(white,.9),h,k,b);chain(src(brown,.7),fil('lowpass',120),gain(.16),b)}}
+ function hit(f,q,dur,v,type='bandpass',pan=0,when=0){const t=ac.currentTime+when,s=ac.createBufferSource();s.buffer=white;const g=gain(0),p=ac.createStereoPanner();p.pan.value=pan;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);chain(s,fil(type,f,q),g,p,out);s.start(t,Math.random()*5,dur+.02)}
+ function tone(f,dur,v,f2=f,when=0){const t=ac.currentTime+when,o=ac.createOscillator(),g=gain(0);o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f2,t+dur);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+dur);chain(o,g,out);o.start(t);o.stop(t+dur+.02)}
+ const every=(dt,s,f)=>{acc+=dt;if(acc>=s){acc=0;f()}},R=(a,b)=>a+Math.random()*(b-a);
+ const key=v=>{hit(R(1900,3300),1.4,.022,.26*v,'bandpass',R(-.4,.4));hit(R(190,260),2,.045,.8*v,'bandpass',0);hit(R(2600,4200),1.5,.016,.07*v,'bandpass',R(-.4,.4),R(.05,.09))};
+ const EV={
+  clock:(u,dt)=>every(dt,1,()=>{hit(2500,6,.022,.26);hit(900,5,.035,.16)}),
+  bubble:(u,dt)=>{if(Math.random()<dt*1.5)for(let i=0;i<4;i++){const f=R(260,620);tone(f,.07,.05,f*1.7,i*R(.05,.11))}},
+  steps:(u,dt)=>{const v=(1-ss(.40,.60,u))*ss(0,.06,u)*(1-.75*ss(.05,.45,u));if(v>.02)every(dt,.353,()=>{hit(R(210,270),1.2,.10,1.5*v,'lowpass');hit(R(700,1000),.8,.05,.20*v);hit(R(1600,2600),.7,.045,.11*v)})},
+  type:(u,dt)=>{const v=ss(.02,.12,u)*(1-ss(.88,.98,u));if(Math.random()<dt*6*(.35+.65*(S(clock*.9)>-.2)))key(.55*v)},
+  type2:(u,dt)=>{const few=1-ss(.44,.52,u);if(Math.random()<dt*mix(15,.55,few)*ss(.03,.1,u)*(1-ss(.9,.99,u)))key(.55)},
+  crumple:(u,dt)=>{const v=ss(.06,.2,u)*(1-ss(.46,.6,u));if(v>.03&&Math.random()<dt*(S(clock*2.1)>0?42:3))hit(R(1600,6500),.8,R(.006,.03),R(.02,.13)*v,'bandpass',R(-.5,.5))},
+  iron:(u,dt)=>{if(lastU<.20&&u>=.20&&u<.4){hit(95,1,.25,.9,'lowpass');[213,347,561,824,1190].forEach((f,i)=>tone(f*.9,1.5-.22*i,.10/(1+i*.6)))}},
+  wheels:(u,dt)=>{const v=ss(.18,.3,u)*(1-ss(.62,.78,u));if(v>.02)every(dt,.21,()=>{hit(R(620,820),5,.03,.36*v);hit(R(300,360),4,.04,.44*v,'bandpass',.2,.07)})}};
+ return{get on(){return on},toggle(){if(!ac)build();on=!on;if(on)ac.resume();out.gain.cancelScheduledValues(0);out.gain.setTargetAtTime(on?2:0,ac.currentTime,.25);return on},
+  tick(s,u,dt,live,fade){if(!ac||!on)return;if(s!==lastS){acc=0;lastU=u;lastS=s}for(const n in amb)amb[n].gain.setTargetAtTime((s.amb[n]||0)*(.35+.65*fade),ac.currentTime,.5);if(live)EV[s.ev]?.(u,dt);lastU=u},
+  hush(h){if(ac&&on)h?ac.suspend():ac.resume()},get ctx(){return ac},get out(){return out}}})();
+document.addEventListener('visibilitychange',()=>sound.hush(document.hidden));
+snd.onclick=()=>{const o=sound.toggle();snd.textContent=o?'关声音':'开声音';snd.setAttribute('aria-pressed',o)};
+
+// ---- the light goes on by itself; a hand can take it at any time
+let ready=false,goal=0,vel=0,held=false,px=0,moved=0,touched=false,playing=!still,idle=9,clock=0,last=0,jump=0,to=0,born=0;
+const E1=T-.001,label=()=>{go.textContent=playing&&goal<E1?'暂停':goal>=E1?'重看':'继续'};
 const first=()=>{if(!touched){touched=true;hint.classList.remove('on')}};
-cv.addEventListener('pointerdown',e=>{if(!ready)return;held=true;px=e.clientX;cv.setPointerCapture(e.pointerId);cv.classList.add('held')});
-cv.addEventListener('pointermove',e=>{if(!held)return;const d=e.clientX-px;px=e.clientX;if(d)first();set(goal+d/Math.max(330,Math.min(innerWidth,1300)*.86))});
-for(const n of['pointerup','pointercancel','lostpointercapture'])cv.addEventListener(n,()=>{held=false;cv.classList.remove('held')});
-addEventListener('wheel',e=>{if(!ready)return;first();set(goal+(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)*(e.deltaMode?20:1)/3200)},{passive:true});
-addEventListener('keydown',e=>{if(e.target===bar||!ready)return;const d={ArrowRight:.03,ArrowDown:.03,ArrowLeft:-.03,ArrowUp:-.03}[e.key];if(d){first();set(goal+d)}});
-bar.addEventListener('input',()=>{first();set(bar.value/1000)});
+function aim(x){x=clamp(x,0,E1);idle=0;if(Math.abs(x-P)>16){to=x;goal=x;if(!jump)jump=.001}else{goal=x;if(jump)to=x}label()}
+function toggle(){if(goal>=E1){playing=true;aim(0)}else playing=!playing;idle=9;label()}
+go.onclick=()=>{first();toggle()};if(still)label();
+cv.addEventListener('pointerdown',e=>{if(!ready)return;held=true;moved=0;px=e.clientX;cv.setPointerCapture(e.pointerId);cv.classList.add('held')});
+cv.addEventListener('pointermove',e=>{if(!held)return;const d=e.clientX-px;px=e.clientX;moved+=Math.abs(d);if(moved>4)first();aim(goal+d/Math.max(330,Math.min(innerWidth,1300)*.86)*11)});
+for(const n of['pointerup','pointercancel','lostpointercapture'])cv.addEventListener(n,()=>{held=false;idle=0;cv.classList.remove('held')});
+addEventListener('wheel',e=>{if(!ready)return;first();aim(goal+(Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY)*(e.deltaMode?20:1)/260)},{passive:true});
+addEventListener('keydown',e=>{if(!ready||e.target===bar||e.metaKey||e.ctrlKey)return;const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(d){first();aim(goal+d)}else if(e.key==='Home'||e.key==='End'){first();aim(e.key==='End'?T:0)}else if(e.key===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();first();toggle()}});
+bar.addEventListener('input',()=>{first();aim(bar.value/1000*T)});
 
-function size(){const d=Math.min(devicePixelRatio||1,innerWidth<700?2:1.5);gl.setPixelRatio(d);gl.setSize(innerWidth,innerHeight,false);U.res.value.set(innerWidth,innerHeight);DU.px.value=0;if(ready&&pick()!==name){ready=false;const keep=t;open(pick()).then(o=>{if(o){ready=true;t=goal=keep}})}}
+function size(){const d=Math.min(devicePixelRatio||1,innerWidth<700?2:1.5);gl.setPixelRatio(d);gl.setSize(innerWidth,innerHeight,false);U.res.value.set(innerWidth,innerHeight);if(pick()!==set)open()}
 addEventListener('resize',size);size();
 cv.addEventListener('webglcontextrestored',()=>{for(const e of bank.values())e.tex?.dispose();bank=new Map;U.A.value=U.B.value=null});
 
-function place(){const va=innerWidth/innerHeight,ia=S.w/S.h;let sx=1,sy=1;if(va>ia)sy=ia/va;else sx=va/ia;
- const pan=ss(.12,.92,t);U.cover.value.set(sx,sy,(1-sx)*(sx<.985?.03+.94*pan:.5),(1-sy)*.30);
- DU.px.value=innerWidth*gl.getPixelRatio()/sx/(2*U.fov.value.x);U.foot.value=1}
-function sunAt(t){const r=Math.PI/180,az=(-56+t*86)*r,el=(26+10*Math.sin(Math.PI*t))*r;
- const D=U.D.value.set(Math.sin(az)*Math.cos(el),-Math.cos(az)*Math.cos(el),Math.sin(el));U.X.value.set(0,0,1).cross(D).normalize();U.Y.value.copy(D).cross(U.X.value);U.C.value.set(S.cx(t),.17,.135)}
-function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000||.016);last=now;if(!ready)return;clock+=dt;
- if(!touched&&!still){const a=clock-born;if(a>1.2)set(.075*ss(1.2,6,a)+.012*Math.sin(a*.7)*ss(6,8,a))}
- const pull=(goal-t)*(held?9:5);vel+=(clamp(pull,-.42,.42)-vel)*Math.min(1,dt*9);t=clamp(t+vel*dt);
- const x=t*(S.n-1),i=Math.min(S.n-2,Math.floor(x)),a=want(i),b=want(i+1),dir=vel<0?-1:1;for(let q=1;q<6;q++)want(dir>0?i+1+q:i-q);
- if(a?.tex&&b?.tex){U.A.value=a.tex;U.B.value=b.tex;U.k.value=x-i}else{const m=near(Math.round(x));if(m){U.A.value=U.B.value=m;U.k.value=0}}
+const M=new THREE.Matrix4;
+function stage(s,u,t){const W=PLACE[s.at],K=cam(s.at),w=set==='wide',iw=w?1920:810,ih=w?1080:1440,va=innerWidth/innerHeight,ia=iw/ih;let sx=1,sy=1;if(va>ia)sy=ia/va;else sx=va/ia;
+ const z=still?1:1/(1.012+.030*u);sx*=z;sy*=z;                     // the camera leans in a little
+ const pn=W.pan?W.pan.length>2?W.pan[2]:.03+.94*ss(W.pan[0],W.pan[1],t):.5;U.cover.value.set(sx,sy,(1-sx)*(sx<.97?pn:.5),(1-sy)*(sy<.97?.30:.5));
+ const a=18/K.lens;U.fov.value.set(w?a:a*iw/ih,w?a*ih/iw:a);M.set(...K.m);U.cam.value.copy(M);DU.view.value.copy(M).invert();DU.px.value=innerWidth*gl.getPixelRatio()/sx/(2*U.fov.value.x);
+ U.ex.value=s.ex||W.ex||1;U.live.value=still?0:W.live||0;U.line.value=W.line?.[set]??.5;U.keep.value=W.keep||0;U.full.value=s.last?ss(.30,.85,u):0;U.foot.value=s.last?.25:W.foot??.72;
+ const b=W.beam;dust.visible=!!b;U.beam.value=b?b.k:0;if(b){const r=PI/180,[az,el]=b.a(t),c=(b.c[set]||b.c)(t);U.size.value=b.size;U.wall.value=b.wall||99;U.P.value.set(...b.p);
+  const D=U.D.value.set(S(az*r)*Math.cos(el*r),-Math.cos(az*r)*Math.cos(el*r),S(el*r));U.X.value.set(0,0,1).cross(D).normalize();U.Y.value.copy(D).cross(U.X.value);U.C.value.set(...c);
+  const f=W.focus[set]||W.focus;DU.fo.value=Math.hypot(f[0]-K.m[3],f[1]-K.m[7],.03*b.size-K.m[11])}}
+function frame(now){requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000||.016);last=now;
+ if(!ready){const at=SHOTS[0].at;if(blobs[at]&&have(at,4)){ready=true;born=clock;label()}else{const b=blobs[at]||[];let k=0,n=0;for(let i=0;i<b.length;i+=4){n++;if(b[i])k++}if(n&&load.textContent.startsWith('正'))load.textContent=`正在等光进来 ${Math.round(k/n*100)}%`;return}}
+ clock+=dt;idle+=dt;
+ const fed=have(shotAt(P).at,4);wait=fed?0:wait+dt;load.style.opacity=wait>.8?1:0;
+ const auto=playing&&!held&&idle>1.1&&!jump&&fed&&clock-born>.6;if(auto&&goal<E1){goal=Math.min(E1,goal+dt*ss(1.1,2.2,idle));if(goal>=E1)label()}
+ if(jump){jump+=dt*(jump<1?2.6:0);if(jump>=1){P=goal=to;vel=0;jump=0;dip=1}}
+ else{const pull=(goal-P)*(held?10:5);vel+=(clamp(pull,-9,9)-vel)*Math.min(1,dt*9);P=clamp(P+vel*dt,0,E1);if(Math.abs(goal-P)<.0004)P=goal}
+ dip=Math.max(0,dip-dt*1.8);
+ const s=shotAt(P),i0=SHOTS.indexOf(s),u=clamp((P-s.a)/s.s),t=path(s,u),K=cam(s.at),x=t*(K.n-1),nx=SHOTS[i0+1];
+ const q=pair(s.at,x);let dark=0;
+ if(q){const A=decode(s.at,q[0]),B=decode(s.at,q[1]),dir=vel<0?-1:1;for(let d=1;d<6;d++){const j=dir>0?q[1]+d:q[0]-d;if(j>=0&&j<K.n)decode(s.at,j)}
+  if(nx&&s.b-P<2.2){const y=Math.floor(path(nx,0)*(cam(nx.at).n-1));for(let d=0;d<4;d++)decode(nx.at,y+d)}
+  if(A?.tex&&B?.tex){U.A.value=A.tex;U.B.value=B.tex;U.k.value=q[0]===q[1]?0:clamp((x-q[0])/(q[1]-q[0]));U.A.at=s.at}
+  else if(U.A.at!==s.at){let m=null,md=99;for(const[k,v]of bank)if(v.tex&&k.startsWith(s.at+':')){const d=Math.abs(+k.split(':')[1]-x);if(d<md){md=d;m=v.tex}}if(m){U.A.value=U.B.value=m;U.k.value=0;U.A.at=s.at}else dark=1}}
+ else dark=1;
  if(!U.A.value)return;
- U.time.value=still?0:clock;U.sun.value=still?1:1+.035*Math.sin(clock*.31)+.025*Math.sin(clock*.83+1.);
- place();sunAt(t);
- WHEN[name].forEach((l,q)=>{const f=.035,o=Math.min(q?ss(l[0]-f,l[0]+f,t):ss(3.2,5.2,clock-born),1-ss(l[1]-f,l[1]+f,t));ps[q].style.opacity=o;ps[q].style.visibility=o>.01?'':'hidden'});
- if(document.activeElement!==bar||held)bar.value=Math.round(goal*1000);
+ const fi=s.join?1:ss(0,.085,u),fo=s.last||nx?.join?1:1-ss(.925,1,u),fade=fi*fo*(1-ss(0,1,jump))*(1-dip)*(1-dark);
+ const fl=still?1:s.at==='keys'?1+.05*S(clock*2.3)+.04*S(clock*7.1)*S(clock*.7):1+.035*S(clock*.31)+.025*S(clock*.83+1);
+ U.time.value=still?0:clock;U.sun.value=fl*fade*fade;stage(s,u,t);
+ for(const o of SHOTS)o.p.forEach((p,j)=>{let a=0;if(o===s){const[f0,f1]=o.say[j],f=.45/o.s;a=Math.min(ss(f0-f,f0+f,u),1-ss(f1-f,f1+f,u))*(1-ss(0,1,jump))*(1-dip)}p.style.opacity=a;p.style.visibility=a>.01?'visible':'hidden'});
+ if(document.activeElement!==bar||auto||held)bar.value=Math.round(goal/T*1000);
+ sound.tick(s,u,dt,Math.abs(vel)>.05,fade);
  gl.render(scene,flat);
- if(!cv.classList.contains('on')){cv.classList.add('on');load.style.opacity=0;$('bar').classList.add('on');setTimeout(()=>touched||hint.classList.add('on'),7600)}}
+ if(!cv.classList.contains('on')){cv.classList.add('on');load.textContent='光还在路上';$('bar').classList.add('on');setTimeout(()=>touched||P>4||hint.classList.add('on'),500);setTimeout(()=>hint.classList.remove('on'),still?9000:3900)}}
+let dip=0,wait=0;
 requestAnimationFrame(frame);
-open(name).then(o=>{if(o){ready=true;born=clock}},()=>{load.textContent='照片没有取回来，请刷新再试'});
-self.shot={go:x=>{touched=true;hint.classList.remove('on');goal=t=x;vel=0},get t(){return t},get n(){return bank.size}};
+self.film={T,SHOTS,sound,go(p,hold=true){first();playing=!hold;P=goal=p;vel=0;jump=0;label()},at:(i,u)=>SHOTS[i].a+u*SHOTS[i].s,get P(){return P},get bank(){return bank.size},get left(){let n=0;for(const k in blobs)n+=blobs[k].left;return n},get state(){return{P:+P.toFixed(2),shot:shotAt(P).at,playing,ready,say:[...say.children].filter(e=>+e.style.opacity>.5).map(e=>e.textContent).join('|')}}};
+open();
 </script>
 </body></html>
